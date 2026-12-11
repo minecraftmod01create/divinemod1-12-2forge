@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download source
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Install Java 8
@@ -24,11 +24,15 @@ jobs:
         with:
           gradle-version: '4.10.3'
 
+      - name: Extract mod
+        run: |
+          unzip -q DivineMod-1.12.2-source.zip -d modsrc
+
       - name: Build mod
-        run: gradle build --no-daemon
+        run: gradle -p modsrc build --no-daemon
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: DivineMod-1.12.2
-          path: build/libs/*.jar
+          path: modsrc/build/libs/*.jar
